@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminare - Alfabetização Divertida</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <section id="screen-home" class="screen active">
+            
+            <div class="logo-area">
+                <h1 class="logo-text">
+                    <span class="blue">Lum</span>
+                    <span class="bulb-container">
+                        <span class="bulb-glow"></span>
+                        💡
+                    </span>
+                    <span class="blue">n</span>
+                    <span class="yellow">Are</span>
+                </h1>
+                <p class="slogan">Como flinha por todos.</p>
+            </div>
+
+            <div class="main-action">
+                <button class="btn-play" onclick="navigateTo('screen-map')">
+                    <span class="play-icon">▶</span> JOGAR
+                </button>
+            </div>
+
+            <div class="secondary-actions">
+                <button class="btn-card">
+                    <span class="icon">🏅</span>
+                    <span>Minhas<br>Conquistas</span>
+                </button>
+                <button class="btn-card">
+                    <span class="icon">⚙️</span>
+                    <span>Para os<br>Pais</span>
+                </button>
+            </div>
+
+        </section>
+
+        <section id="screen-map" class="screen">
+            
+            <div class="top-bar">
+                <div class="xp-container">
+                    <span class="star-icon">⭐</span>
+                    <span class="level-text">Nível 1</span>
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" style="width: 30%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="screen-title">Minhas Aventuras</h2>
+
+            <div class="map-container">
+                
+                <svg class="path-svg" viewBox="0 0 300 600">
+                    <path d="M 150 50 Q 250 150 150 250 Q 50 350 150 450" 
+                          fill="transparent" stroke="white" stroke-width="6" stroke-dasharray="15,15" opacity="0.6"/>
+                </svg>
+
+                <div class="level-node active" style="top: 20px; left: 50%; transform: translateX(-50%);" onclick="navigateTo('screen-game-vogais')">
+                    <div class="node-circle">A</div>
+                    <div class="node-label">Vogais<br>Brilhantes</div>
+                    <div class="character-bee">🐝</div>
+                </div>
+
+                <div class="level-node locked" style="top: 220px; left: 50%; transform: translateX(-50%);">
+                    <div class="node-circle">🔒</div>
+                    <div class="node-label">Mundo das<br>Consoantes</div>
+                </div>
+
+                <div class="level-node locked" style="top: 420px; left: 50%; transform: translateX(-50%);">
+                    <div class="node-circle">🔒</div>
+                    <div class="node-label">Sílabas<br>Mágicas</div>
+                </div>
+
+                <div class="cloud" style="top: 50px; left: 20px;">☁️</div>
+                <div class="cloud" style="top: 100px; right: -20px;">☁️</div>
+                <div class="bush" style="bottom: 100px; left: -10px;">🌳</div>
+                <div class="bush" style="bottom: 150px; right: 10px;">🌳</div>
+
+            </div>
+        </section>
+
+        <section id="screen-game-vogais" class="screen game-mode">
+            
+            <header class="game-header">
+                <button class="btn-back" onclick="navigateTo('screen-map')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+    </svg></button>
+                <div class="score-badge">Pontos: <span id="score-val">0</span></div>
+                <button class="btn-sound">🔊</button>
+            </header>
+
+            <h2 class="game-title">Vogais Brilhantes</h2>
+
+            <div class="game-area">
+                <div class="target-zone" id="target-zone">
+                    <div class="bubble-visual">
+                        <span class="target-letter">A</span>
+                    </div>
+                    <p class="instruction">Arraste a figura que<br>começa com <strong>A</strong>!</p>
+                    
+                    <div id="feedback-msg" class="feedback hidden">Muito Bem! 🎉</div>
+                </div>
+            </div>
+
+            <div class="options-tray">
+                <div class="draggable-item" data-letter="A">
+                    <div class="card-icon">🐝</div>
+                    <div class="card-name">Abelha</div>
+                </div>
+
+                <div class="draggable-item" data-letter="B">
+                    <div class="card-icon">⚽</div>
+                    <div class="card-name">Bola</div>
+                </div>
+
+                <div class="draggable-item" data-letter="R">
+                    <div class="card-icon">🌳</div>
+                    <div class="card-name">Árvore</div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="screen-parents" class="screen">
+            <div class="header-simple">
+                <button class="btn-back" onclick="navigateTo('screen-home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+    </svg></button>
+                <h2>Área dos Pais</h2>
+            </div>
+
+            <div class="parents-content">
+                <div class="report-card">
+                    <h3>Desempenho Semanal</h3>
+                    <p class="subtitle">Acompanhe a evolução do aprendizado.</p>
+                    
+                    <div id="report-lock-container" class="report-visuals locked-content">
+                        
+                        <div class="chart-container">
+                            <div class="bar-group">
+                                <div class="bar" style="height: 40%; background: #FFD166;"></div>
+                                <span>Seg</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar" style="height: 60%; background: #FFD166;"></div>
+                                <span>Ter</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar" style="height: 85%; background: #06D6A0;"></div>
+                                <span>Qua</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar" style="height: 50%; background: #EF476F;"></div>
+                                <span>Qui</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar" style="height: 90%; background: #118AB2;"></div>
+                                <span>Sex</span>
+                            </div>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <strong>15</strong>
+                                <span>Atividades</span>
+                            </div>
+                            <div class="stat-box">
+                                <strong>92%</strong>
+                                <span>Precisão</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="premium-lock-overlay" class="lock-overlay">
+                        <div class="lock-icon">🔒</div>
+                        <p>Relatório detalhado disponível apenas no Premium.</p>
+                        <button class="btn-upgrade" onclick="navigateTo('screen-subscription')">
+                            Desbloquear Agora
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span>🎵 Sons e Música</span>
+                        <div class="toggle-switch active"></div>
+                    </div>
+                    <div class="setting-item">
+                        <span>🔔 Notificações</span>
+                        <div class="toggle-switch"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-subscription" class="screen">
+            <div class="header-simple">
+                <button class="btn-back" onclick="navigateTo('screen-parents')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <h2>Assinatura</h2>
+            </div>
+
+            <div class="subscription-hero">
+                <div class="crown-icon">👑</div>
+                <h2>Seja Premium</h2>
+                <p>Desbloqueie todo o potencial!</p>
+            </div>
+
+            <div class="pricing-card">
+                <div class="price-tag">
+                    <span class="currency">R$</span>
+                    <span class="amount">29,90</span>
+                    <span class="period">/mês</span>
+                </div>
+                <ul class="benefits-list">
+                    <li>✅ Acesso ilimitado</li>
+                    <li>✅ Relatórios detalhados</li>
+                    <li>✅ Sem anúncios</li>
+                </ul>
+                
+                <button class="btn-subscribe" onclick="simulatePurchase()">
+                    ASSINAR AGORA
+                </button>
+                
+                <p class="terms">Cancele quando quiser.</p>
+            </div>
+
+            <div class="b2b-card">
+                <h3>🏫 Para Escolas</h3>
+                <button class="btn-contact">Falar com Consultor</button>
+            </div>
+            
+            <div style="height: 50px;"></div>
+        </section>
+
+        <section id="screen-achievements" class="screen">
+            <div class="header-simple">
+                <button class="btn-back" onclick="navigateTo('screen-home')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <h2>Minhas Conquistas</h2>
+            </div>
+
+            <div class="profile-summary">
+                <div class="avatar-circle">👦</div>
+                <div class="profile-info">
+                    <h3>Explorador Júnior</h3>
+                    <p>Nível 1</p>
+                </div>
+            </div>
+
+            <div class="medals-grid">
+                
+                <div class="medal-card locked" id="medal-first-step">
+                    <div class="medal-icon">🚀</div>
+                    <h4>Primeiros Passos</h4>
+                    <p>Entrou no Luminare pela primeira vez.</p>
+                </div>
+
+                <div class="medal-card locked" id="medal-vogais-master">
+                    <div class="medal-icon">🅰️</div>
+                    <h4>Mestre do A</h4>
+                    <p>Completou a fase das Vogais.</p>
+                </div>
+
+                <div class="medal-card locked" id="medal-supporter">
+                    <div class="medal-icon">👑</div>
+                    <h4>Super Apoiador</h4>
+                    <p>Tornou-se um membro Premium.</p>
+                </div>
+
+                <div class="medal-card locked">
+                    <div class="medal-icon">❓</div>
+                    <h4>Em Breve</h4>
+                    <p>Continue jogando para descobrir.</p>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button onclick="resetApp()" style="background:none; border:none; color: #999; text-decoration: underline; cursor: pointer;">
+                    (Dev) Resetar Progresso
+                </button>
+            </div>
+            
+            <div style="height: 50px;"></div>
+        </section>
+
+        <section id="screen-activities" class="screen">
+            <div class="header-simple">
+                <h2>Biblioteca</h2>
+            </div>
+
+            <div class="category-pills">
+                <span class="pill active">Tudo</span>
+                <span class="pill">Jogos</span>
+                <span class="pill">Vídeos</span>
+                <span class="pill">Ler</span>
+            </div>
+
+            <div class="activities-grid">
+                <div class="activity-card" onclick="alert('Joguinho de Matemática em breve!')">
+                    <div class="card-image" style="background: #FFD166;">🔢</div>
+                    <div class="card-info">
+                        <h4>Contar 1-10</h4>
+                        <span>Matemática</span>
+                    </div>
+                </div>
+
+                <div class="activity-card" onclick="alert('Historinha da Chapeuzinho em breve!')">
+                    <div class="card-image" style="background: #EF476F;">🐺</div>
+                    <div class="card-info">
+                        <h4>Chapeuzinho</h4>
+                        <span>Leitura</span>
+                    </div>
+                </div>
+
+                <div class="activity-card" onclick="alert('Área de desenho em breve!')">
+                    <div class="card-image" style="background: #06D6A0;">🎨</div>
+                    <div class="card-info">
+                        <h4>Pintura</h4>
+                        <span>Artes</span>
+                    </div>
+                </div>
+
+                <div class="activity-card" onclick="alert('Músicas infantis em breve!')">
+                    <div class="card-image" style="background: #118AB2;">🎵</div>
+                    <div class="card-info">
+                        <h4>Sons</h4>
+                        <span>Música</span>
+                    </div>
+                </div>
+            </div>
+             <div style="height: 60px;"></div>
+        </section>
+
+        <section id="screen-profile" class="screen">
+            <div class="header-simple">
+                <h2>Meu Perfil</h2>
+            </div>
+
+            <div class="profile-editor">
+                <div class="avatar-large">
+                    <span id="current-avatar">👦</span>
+                    <button class="btn-edit-avatar">✏️</button>
+                </div>
+
+                <div class="input-group">
+                    <label>Meu Nome:</label>
+                    <input type="text" id="input-name" placeholder="Digite seu nome" value="Explorador Júnior">
+                </div>
+
+                <button class="btn-save-profile" onclick="saveProfile()">SALVAR ALTERAÇÕES</button>
+            </div>
+
+            <div class="profile-links">
+                <button class="link-item" onclick="navigateTo('screen-achievements')">
+                    <span>🏆 Minhas Conquistas</span>
+                    <span>></span>
+                </button>
+                <button class="link-item" onclick="navigateTo('screen-subscription')">
+                    <span>⚙️ Gerenciar Assinatura</span>
+                    <span>></span>
+                </button>
+                <button class="link-item logout">
+                    <span>Sair do App</span>
+                </button>
+            </div>
+        </section>
+        
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('screen-home')" id="nav-home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('screen-activities')" id="nav-activities">
+                <span class="nav-icon">📚</span> <span class="nav-text">Atividades</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('screen-profile')" id="nav-profile">
+                <span class="nav-icon">👦</span>
+                <span class="nav-text">Perfil</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+:root {
+    --bg-top: #A1D4F8;
+    --bg-bottom: #FFF5C0;
+    --primary-blue: #5FBDF7;
+    --primary-blue-dark: #2D9CDB; /* Para a sombra do botão */
+    --text-color: #2C3E50;
+    --card-bg: #F0F4F8;
+    --card-shadow: #BDC3C7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+    user-select: none; /* Impede seleção de texto (sensação de app nativo) */
+}
+
+body {
+    background-color: #2c3e50; /* Fundo escuro fora do celular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container que simula o celular */
+.app-container {
+    width: 375px; /* Largura padrão iPhone */
+    height: 812px; /* Altura padrão iPhone */
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    border-radius: 40px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden; /* Nada sai da tela do celular */
+    border: 8px solid #333; /* Borda física do celular */
+}
+
+/* Estilos da Tela */
+/* Estilos da Tela (CORRIGIDO) */
+.screen {
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 90px;
+    
+    /* AQUI ESTÁ A CORREÇÃO DO BOTÃO SUMIDO: */
+    overflow-y: auto; /* Permite rolar para baixo se a tela for comprida */
+    overflow-x: hidden; /* Evita rolar para os lados */
+}
+
+/* Esconde a barra de rolagem cinza (estética mobile) */
+.screen::-webkit-scrollbar {
+    display: none;
+}
+
+.screen.active {
+    display: flex; /* Mostra a tela ativa */
+}
+
+/* --- LOGO --- */
+.logo-area {
+    margin-top: 60px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-text {
+    font-size: 3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2c3e50;
+}
+
+.logo-text .blue { color: #2C3E50; }
+.logo-text .yellow { color: #F39C12; }
+
+.bulb-container {
+    position: relative;
+    margin: 0 2px;
+    font-size: 2.5rem;
+    top: -5px;
+}
+
+.slogan {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 700;
+    margin-top: -5px;
+}
+
+/* --- BOTÃO JOGAR --- */
+.main-action {
+    width: 100%;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-play {
+    background-color: var(--primary-blue);
+    width: 80%;
+    padding: 15px 0;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 0 var(--primary-blue-dark); /* Efeito 3D */
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-play:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 var(--primary-blue-dark);
+}
+
+.play-icon {
+    font-size: 2rem;
+}
+
+/* --- BOTÕES SECUNDÁRIOS --- */
+.secondary-actions {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 25px;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 0 var(--card-shadow);
+    cursor: pointer;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-card:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--card-shadow);
+}
+
+.btn-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* --- NAVEGAÇÃO INFERIOR --- */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.nav-item.active {
+    opacity: 1;
+}
+
+.nav-icon { font-size: 1.5rem; margin-bottom: 4px; }
+.nav-text { font-size: 0.7rem; font-weight: 700; color: var(--text-color); }
+
+/* --- TELA DO MAPA --- */
+
+/* Fundo Cenário: Céu e Grama */
+#screen-map {
+    background: linear-gradient(to bottom, #A1D4F8 0%, #A1D4F8 50%, #A8E6CF 50%, #DCEDC8 100%);
+    position: relative;
+    padding-top: 40px;
+    overflow: hidden; /* Corta as nuvens que saem da tela */
+}
+
+/* Barra de Progresso Superior */
+.top-bar {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.xp-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.star-icon { color: #F1C40F; font-size: 1.2rem; }
+.level-text { font-weight: 800; color: #F39C12; font-size: 0.9rem; }
+
+.xp-bar-bg {
+    flex-grow: 1;
+    height: 10px;
+    background: #E0E0E0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: #F1C40F;
+    border-radius: 10px;
+}
+
+.screen-title {
+    text-align: center;
+    color: #2C3E50;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* Container do Mapa */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 550px; /* Altura do caminho */
+}
+
+/* Caminho SVG */
+.path-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none; /* Deixa clicar através do SVG */
+}
+
+/* Nós (Fases) */
+.level-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+    transition: transform 0.2s;
+}
+
+.level-node:active { transform: translateX(-50%) scale(0.95); }
+
+.node-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+    border: 4px solid white;
+    margin-bottom: 10px;
+}
+
+.node-label {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    color: #555;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilo Fase ATIVA */
+.level-node.active .node-circle {
+    background: radial-gradient(circle at 30% 30%, #5FBDF7, #2980B9);
+    text-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    animation: pulse 2s infinite;
+}
+
+/* Estilo Fase BLOQUEADA */
+.level-node.locked {
+    filter: grayscale(100%);
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+.level-node.locked .node-circle {
+    background: #95A5A6;
+}
+
+/* Abelhinha Animada */
+.character-bee {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animações */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(95, 189, 247, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(95, 189, 247, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(95, 189, 247, 0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(10deg); }
+    50% { transform: translateY(-15px) rotate(-10deg); }
+}
+
+/* Elementos Decorativos */
+.cloud { position: absolute; font-size: 3rem; opacity: 0.8; animation: float 6s infinite reverse; }
+.bush { position: absolute; font-size: 3rem; z-index: 0; }
+
+
+/* --- TELA DO JOGO --- */
+
+#screen-game-vogais {
+    background: linear-gradient(180deg, #E0F7FA 0%, #FFF9C4 100%);
+    justify-content: space-between; /* Espalha topo e rodapé */
+}
+
+/* Cabeçalho */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding: 0 10px;
+}
+
+/* CORREÇÃO DOS BOTÕES REDONDOS */
+/* --- CORREÇÃO GERAL DOS BOTÕES PEQUENOS --- */
+.btn-back, .btn-sound {
+    background: white;
+    border: none;
+    
+    /* Força o tamanho exato do círculo */
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    min-height: 40px;
+    
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    color: var(--primary-blue);
+    
+    /* Centralização Perfeita */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    
+    /* Tamanho da seta CONTROLADO */
+    font-size: 20px !important; 
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Remove qualquer transformação estranha ao clicar */
+.btn-back:active, .btn-sound:active {
+    transform: scale(0.95);
+}
+
+.score-badge {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    color: var(--text-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.game-title {
+    text-align: center;
+    color: #2C3E50;
+    margin-top: 10px;
+}
+
+/* Área Alvo (Bolha) */
+.game-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+
+.target-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+/* Efeito de Vidro/Bolha */
+.bubble-visual {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(161, 212, 248, 0.4));
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 10px 30px rgba(95, 189, 247, 0.3), inset 0 0 20px rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    backdrop-filter: blur(2px);
+}
+
+.target-letter {
+    font-size: 6rem;
+    font-weight: 900;
+    color: #2980B9;
+    text-shadow: 2px 2px 0 white;
+}
+
+.instruction {
+    text-align: center;
+    font-weight: 700;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* Bandeja de Opções */
+.options-tray {
+    width: 110%; /* Ligeiramente maior que a tela para sangrar nas bordas */
+    background: rgba(255,255,255,0.6);
+    padding: 20px;
+    padding-bottom: 30px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+}
+
+/* Cartões Arrastáveis */
+.draggable-item {
+    background: white;
+    width: 100px;
+    height: 120px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 0 #BDC3C7;
+    cursor: grab;
+    touch-action: none; /* ESSENCIAL para o drag no celular */
+    position: relative; /* Para movermos com JS */
+    transition: transform 0.1s;
+    z-index: 10;
+}
+
+.draggable-item:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+}
+
+.card-icon { font-size: 3rem; margin-bottom: 5px; }
+.card-name { font-weight: 700; color: #555; font-size: 0.9rem; }
+
+/* Classes de Estado JS */
+.dragging {
+    opacity: 0.8;
+    z-index: 1000;
+    position: fixed; /* Sai do fluxo normal para seguir o dedo */
+    pointer-events: none; /* Para detectar o que está embaixo */
+}
+
+/* Feedback */
+.feedback {
+    margin-top: 15px;
+    background: #27AE60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.feedback.hidden { display: none; }
+.feedback.error { background: #E74C3C; }
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* --- ÁREA DOS PAIS --- */
+
+.header-simple {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.header-simple h2 {
+    flex-grow: 1;
+    text-align: center;
+    margin-right: 40px; /* Compensa o botão de voltar para centralizar */
+    color: #2C3E50;
+}
+
+.report-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden; /* Para o blur não sair da caixa */
+}
+
+.report-card h3 { color: #2C3E50; margin-bottom: 5px; }
+.subtitle { font-size: 0.8rem; color: #7F8C8D; margin-bottom: 20px; }
+
+/* Gráfico CSS Simples */
+.chart-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 150px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15%;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: 5px;
+}
+
+.bar-group span { font-size: 0.7rem; color: #95A5A6; }
+
+.stats-row { display: flex; gap: 10px; }
+.stat-box {
+    flex: 1;
+    background: #F8F9FA;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+.stat-box strong { display: block; font-size: 1.2rem; color: #2C3E50; }
+.stat-box span { font-size: 0.7rem; color: #7F8C8D; }
+
+/* LÓGICA DE BLOQUEIO (BLUR) */
+.report-visuals.locked-content {
+    filter: blur(8px); /* O desfoque mágico */
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; /* Flex para centralizar */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.2); /* Leve camada branca */
+}
+
+/* Se estiver desbloqueado, escondemos o overlay */
+.report-visuals:not(.locked-content) + .lock-overlay {
+    display: none;
+}
+
+.lock-icon { font-size: 3rem; margin-bottom: 10px; }
+.lock-overlay p { text-align: center; font-weight: 700; color: #2C3E50; width: 80%; margin-bottom: 15px; }
+
+.btn-upgrade {
+    background: linear-gradient(90deg, #F1C40F, #F39C12);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+    cursor: pointer;
+    animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- TELA DE ASSINATURA --- */
+#screen-subscription {
+    background: white; /* Fundo limpo para vendas */
+}
+
+.subscription-hero {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+.crown-icon { font-size: 4rem; margin-bottom: 10px; }
+.subscription-hero h2 { color: #F39C12; font-size: 1.8rem; }
+
+.pricing-card {
+    background: linear-gradient(135deg, #2C3E50, #4CA1AF);
+    margin: 0 20px 30px 20px;
+    padding: 30px;
+    border-radius: 25px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(44, 62, 80, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho no card */
+.pricing-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.price-tag { margin-bottom: 20px; }
+.price-tag .currency { font-size: 1.2rem; vertical-align: top; }
+.price-tag .amount { font-size: 3.5rem; font-weight: 900; }
+.price-tag .period { font-size: 1rem; opacity: 0.8; }
+
+.benefits-list {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+}
+.benefits-list li { margin-bottom: 10px; font-size: 0.95rem; }
+
+.btn-subscribe {
+    background: #F1C40F;
+    color: #2C3E50;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #D35400;
+    transition: transform 0.1s;
+}
+.btn-subscribe:active { transform: translateY(4px); box-shadow: 0 2px 0 #D35400; }
+
+.terms { font-size: 0.7rem; margin-top: 15px; opacity: 0.7; }
+
+.b2b-card {
+    margin: 0 20px;
+    background: #F0F4F8;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px dashed #BDC3C7;
+}
+.b2b-card h3 { color: #2C3E50; margin-bottom: 5px; }
+.b2b-card p { font-size: 0.8rem; color: #7F8C8D; margin-bottom: 10px; }
+.btn-contact {
+    background: transparent;
+    border: 2px solid #2C3E50;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #2C3E50;
+}
+
+
+/* --- CORREÇÃO DE EMERGÊNCIA (ASSINATURA E SETAS) --- */
+
+/* 1. Força o cartão a crescer para mostrar o botão */
+.pricing-card {
+    height: auto !important;     /* Altura automática */
+    overflow: visible !important; /* Não corta nada que saia para fora */
+    flex-shrink: 0 !important;    /* Não deixa encolher */
+    padding-bottom: 20px !important;
+    margin-bottom: 30px !important;
+}
+
+/* 2. Garante que o botão de assinar tenha cor e tamanho */
+.btn-subscribe {
+    display: block !important;   /* Força aparecer */
+    background: #F1C40F !important;
+    color: #2C3E50 !important;
+    padding: 15px !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+    border-radius: 50px !important;
+    z-index: 100 !important;     /* Fica por cima de tudo */
+    cursor: pointer;
+}
+
+/* 3. Correção definitiva das Setas (Usando o SVG que colocamos agora) */
+.btn-back {
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+.btn-back svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* --- TELA DE CONQUISTAS --- */
+
+.profile-summary {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    background: #FFD166;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-right: 15px;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-info h3 { color: #2C3E50; font-size: 1.1rem; }
+.profile-info p { color: #7F8C8D; font-size: 0.9rem; }
+
+/* Grade de Medalhas */
+.medals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colunas */
+    gap: 15px;
+    width: 100%;
+}
+
+.medal-card {
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 0 #BDC3C7;
+    transition: transform 0.2s;
+}
+
+.medal-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+
+.medal-card h4 {
+    font-size: 0.8rem;
+    color: #2C3E50;
+    margin-bottom: 5px;
+}
+
+.medal-card p {
+    font-size: 0.6rem;
+    color: #95A5A6;
+    line-height: 1.2;
+}
+
+/* ESTADO BLOQUEADO (Cinza) */
+.medal-card.locked {
+    background: #F0F4F8;
+    box-shadow: none;
+    border: 1px solid #ddd;
+}
+
+.medal-card.locked .medal-icon {
+    filter: grayscale(100%) opacity(0.5); /* A mágica do cinza */
+}
+
+.medal-card.locked h4, 
+.medal-card.locked p {
+    color: #BDC3C7;
+}
+
+/* Animação quando desbloqueia */
+@keyframes unlockPop {
+    0% { transform: scale(0.5); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.medal-card:not(.locked) {
+    animation: unlockPop 0.5s ease-out;
+    border: 2px solid #F1C40F; /* Borda dourada */
+}
+
+/* --- TELA DE ATIVIDADES --- */
+.category-pills {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    overflow-x: auto; /* Permite rolar horizontalmente se tiver muitos */
+    width: 100%;
+}
+
+.pill {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #95A5A6;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pill.active {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 4px 10px rgba(95, 189, 247, 0.4);
+}
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.activity-card:active { transform: scale(0.95); }
+
+.card-image {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+}
+
+.card-info {
+    padding: 10px;
+}
+
+.card-info h4 { font-size: 0.9rem; color: #2C3E50; margin-bottom: 2px; }
+.card-info span { font-size: 0.7rem; color: #95A5A6; }
+
+
+/* --- TELA DE PERFIL --- */
+.profile-editor {
+    background: white;
+    width: 100%;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.avatar-large {
+    width: 100px;
+    height: 100px;
+    background: #FFD166;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.btn-edit-avatar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--primary-blue);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.input-group {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: #7F8C8D;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #F0F4F8;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: #2C3E50;
+    outline: none;
+}
+
+.input-group input:focus { border-color: var(--primary-blue); }
+
+.btn-save-profile {
+    background: #06D6A0;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #04a57b;
+}
+.btn-save-profile:active { transform: translateY(4px); box-shadow: 0 0 0; }
+
+.profile-links { width: 100%; }
+
+.link-item {
+    width: 100%;
+    background: white;
+    border: none;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: #2C3E50;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.link-item.logout { color: #E74C3C; margin-top: 20px; justify-content: center; }
